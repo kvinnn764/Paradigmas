@@ -1,0 +1,37 @@
+@startuml
+title Sistema de Animales
+
+' Clase abstracta
+abstract class Animal {
+    +hacerSonido()
+    +moverse()
+}
+
+' Subclases
+class Perro {
+    +hacerSonido()
+    +moverse()
+}
+
+class Gato {
+    +hacerSonido()
+    +moverse()
+}
+
+class Pajaro {
+    +hacerSonido()
+    +moverse()
+}
+
+class Serpiente {
+    +hacerSonido()
+    +moverse()
+}
+
+' Relaciones de herencia
+Animal <|-- Perro
+Animal <|-- Gato
+Animal <|-- Pajaro
+Animal <|-- Serpiente
+
+@enduml
