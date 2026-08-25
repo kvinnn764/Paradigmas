@@ -1,0 +1,71 @@
+@startuml
+
+title Sistema de Nómina - Diagrama UML
+
+abstract class Empleado {
+
+    # id : int
+    # nombre : String
+    # salarioBase : double
+
+    {static} - totalEmpleados : int
+    {static} - proximoId : int
+
+    + Empleado(nombre : String, salarioBase : double)
+
+    + getId() : int
+    + getNombre() : String
+    + getSalarioBase() : double
+
+    {abstract} + calcularSalario() : double
+    {abstract} + mostrarDatos() : void
+
+    {static} + obtenerTotal() : int
+    {static} + mostrarEstadisticas() : void
+}
+
+
+class Gerente {
+
+    - bono : double
+
+    + Gerente(nombre : String, salarioBase : double, bono : double)
+    + calcularSalario() : double
+    + mostrarDatos() : void
+}
+
+
+class Supervisor {
+
+    - incentivo : double
+
+    + Supervisor(nombre : String, salarioBase : double, incentivo : double)
+    + calcularSalario() : double
+    + mostrarDatos() : void
+}
+
+
+class Obrero {
+
+    - horasExtra : int
+    - pagoHoraExtra : double
+
+    + Obrero(nombre : String, salarioBase : double, horasExtra : int, pagoHoraExtra : double)
+    + calcularSalario() : double
+    + mostrarDatos() : void
+}
+
+
+class NominaEmpresa {
+
+    + main(args : String[]) : void
+}
+
+
+Empleado <|-- Gerente
+Empleado <|-- Supervisor
+Empleado <|-- Obrero
+
+NominaEmpresa --> "0..*" Empleado : administra
+
+@enduml
